@@ -18,6 +18,8 @@ Todos los cambios notables de **Mate Argentino** (`ifernandez89/mate`) se regist
     - Interacción por clic o arrastrar y soltar (*drag & drop*), piezas vectoriales SVG estilo Staunton ([ajedrez/pieces.mjs](ajedrez/pieces.mjs)), barra de evaluación, botón de **Pista**, voltear tablero, sonidos sintetizados con Web Audio API ([ajedrez/sound.mjs](ajedrez/sound.mjs)) y atajos de teclado (`U`, `H`, `F`, `Esc`, `Ctrl+Z`).
 - **Tests automatizados ([ajedrez/tests/chess.test.mjs](ajedrez/tests/chess.test.mjs)):**
   - Suite con `node --test` verificando `perft` (profundidades 1–3 desde posición inicial y Kiwipete), todas las reglas especiales, finales, deshacer y motor de IA híbrido.
+- **Despliegue automático con GitHub Actions ([.github/workflows/pages.yml](.github/workflows/pages.yml) + `.nojekyll`):**
+  - Ejecuta los tests de ajedrez en Node 22 y despliega automáticamente el sitio estático en GitHub Pages en cada `push` a `main`.
 
 ## [1.0.0] - Versión inicial
 
