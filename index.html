@@ -47,16 +47,16 @@ body, html {
 <div class="w3-top">
   <div class="w3-padding w3-black top-nav-flex">
     <div>
-      <a href="#" class="w3-button w3-block w3-black">HOME</a>
+      <a href="#" class="w3-button w3-block w3-black">INICIO</a>
     </div>
     <div>
-      <a href="#about" class="w3-button w3-block w3-black">ABOUT</a>
+      <a href="#about" class="w3-button w3-block w3-black">SOBRE EL MATE</a>
     </div>
     <div>
-      <a href="#menu" class="w3-button w3-block w3-black">MENU</a>
+      <a href="#menu" class="w3-button w3-block w3-black">MENÚ</a>
     </div>
     <div>
-      <a href="#where" class="w3-button w3-block w3-black">WHERE</a>
+      <a href="#where" class="w3-button w3-block w3-black">LA RONDA</a>
     </div>
     <div>
       <a href="./ajedrez/index.html" target="_blank" rel="noopener noreferrer" class="w3-button w3-block chess-nav-btn">♟ AJEDREZ</a>
@@ -67,7 +67,7 @@ body, html {
 <!-- Header with image -->
 <header class="bgimg w3-display-container w3-grayscale-min" id="home">
   <div class="w3-display-bottomleft w3-center w3-padding-large w3-hide-small">
-    <span class="w3-tag">From 6am</span>
+    <span class="w3-tag">Infusión Nacional · Ley 26.871</span>
   </div>
   <div class="w3-display-middle w3-center">
     <span class="w3-text-white" style="font-size:50px">Mate<br>Argentino</span>
@@ -78,32 +78,45 @@ body, html {
 </header>
 
 <!-- Add a background color and large text to the whole page -->
-<div class="w3-sand w3-grayscale w3-large">
+<div class="w3-sand w3-large">
 <!-- About Container -->
 <div class="w3-container" id="about">
   <div class="w3-content" style="max-width:700px">
-    <h5 class="w3-center w3-padding-64"><span class="w3-tag w3-wide">ABOUT TE MATE</span></h5>
-    <p>La historia del mate en Argentina es rica y se remonta a tiempos precolombinos. Los primeros en utilizar las hojas del árbol de la yerba mate fueron los pueblos guaraníes, quienes las usaban como bebida, objeto de culto y moneda de cambio.</p>
+    <h5 class="w3-center w3-padding-64"><span class="w3-tag w3-wide">SOBRE EL MATE</span></h5>
+    <p>La historia del mate en Argentina es rica y se remonta a tiempos precolombinos. Los primeros en utilizar las hojas del árbol de la yerba mate (<i>Ilex paraguariensis</i>) fueron los pueblos guaraníes, quienes las usaban como bebida, objeto de culto y moneda de cambio.</p>
     <p>Durante las largas travesías por la selva, los conquistadores españoles notaron que los guaraníes tenían mayor resistencia luego de tomar esta bebida sagrada. Posteriormente, los jesuitas introdujeron el cultivo de la yerba mate en las reducciones o misiones jesuíticas guaraníes, lo que ayudó a popularizar su consumo.</p>
+    <p>En 2013 el mate fue declarado oficialmente <strong>Infusión Nacional</strong> de la Argentina (Ley 26.871), y cada <strong>30 de noviembre</strong> se celebra el Día Nacional del Mate en homenaje al nacimiento del caudillo guaraní Andrés Guacurarí y Artigas ("Andresito"), gran impulsor de su producción y comercio.</p>
     <div class="w3-panel w3-leftbar w3-light-grey">
       <p><i>"En resumen, el mate es una tradición que ha perdurado a lo largo de los años, arraigándose y expandiéndose alrededor del mundo. Es una parte esencial de la vida cotidiana de millones de personas en Argentina".</i></p>
-      <p>Cebador de Mate: Ignacio Fernández</p>
     </div>
-    <img src="drink-mate.jpg" style="width:100%;max-width:1000px" class="w3-margin-top">
-    <p><strong>Hours:</strong>Everyday from 6am.</p>
+    <img src="fotos/ronda-mate.jpg" alt="Compartiendo un mate argentino" style="width:100%;max-width:700px;border-radius:6px;" class="w3-margin-top w3-card">
+
+    <div class="w3-panel w3-white w3-card w3-padding-24 w3-margin-top">
+      <h5 style="margin-top:0;"><strong>Cómo cebar un buen mate</strong></h5>
+      <ol style="padding-left:20px;margin-bottom:0;">
+        <li><strong>Llenar tres cuartas partes</strong> del recipiente con yerba, tapar con la palma, dar vuelta y sacudir suavemente para mezclar el polvo y formar una <em>montañita</em> inclinada.</li>
+        <li><strong>Humedecer con agua tibia</strong> (40–50 °C) solo el lado más bajo para que la yerba se hinche sin quemarse.</li>
+        <li><strong>Insertar la bombilla</strong> apoyada sobre la pared húmeda y no moverla más durante la cebada.</li>
+        <li><strong>Cebar entre 75 °C y 80 °C</strong> (nunca agua hervida), volcando siempre cerca de la bombilla para mantener seca la montañita y evitar que se lave rápido.</li>
+      </ol>
+    </div>
+
+    <div class="w3-panel w3-leftbar w3-light-grey w3-margin-top">
+      <p><strong>Propiedades de la yerba mate:</strong> además de hidratar y acompañar el día, aporta antioxidantes naturales (polifenoles), vitaminas del grupo B, minerales como potasio y magnesio, y mateína (cafeína natural), que brinda energía sostenida y favorece la concentración.</p>
+    </div>
   </div>
 </div>
 
 <!-- Menu Container -->
 <div class="w3-container" id="menu">
   <div class="w3-content" style="max-width:700px">
-    <h5 class="w3-center w3-padding-48"><span class="w3-tag w3-wide">THE MENU</span></h5>
+    <h5 class="w3-center w3-padding-48"><span class="w3-tag w3-wide">ACOMPAÑAMIENTOS Y VARIANTES</span></h5>
     <div class="w3-row w3-center w3-card w3-padding">
       <a href="javascript:void(0)" onclick="openMenu(event, 'Eat');" id="myLink">
-        <div class="w3-col s6 tablink">Eat</div>
+        <div class="w3-col s6 tablink">Para acompañar</div>
       </a>
       <a href="javascript:void(0)" onclick="openMenu(event, 'Drinks');">
-        <div class="w3-col s6 tablink">Drink</div>
+        <div class="w3-col s6 tablink">Formas de tomarlo</div>
       </a>
     </div>
     <div id="Eat" class="w3-container menu w3-padding-48 w3-card">
@@ -116,37 +129,49 @@ body, html {
       <h5>Pastafrola</h5>
       <p class="w3-text-grey">La clásica tarta dulce rellena de dulce de membrillo, dulce de batata o hasta dulce de leche, con su enrejado arriba</p><br>
       <h5>Torta frita</h5>
-      <p class="w3-text-grey">Basta que caigan algunas gotas para que en muchos hogares aparezcan las tortas fritas</p>
+      <p class="w3-text-grey">Basta que caigan algunas gotas para que en muchos hogares aparezcan las tortas fritas</p><br>
+      <h5>Medialunas y facturas</h5>
+      <p class="w3-text-grey">De manteca o de grasa, con dulce de leche o crema pastelera: inseparables de la merienda argentina</p><br>
+      <h5>Alfajores de maicena</h5>
+      <p class="w3-text-grey">Dos tapitas suaves rellenas con abundante dulce de leche y pasadas por coco rallado</p>
     </div>
     <div id="Drinks" class="w3-container menu w3-padding-48 w3-card">
       <h5>Mate clásico</h5>
-      <p class="w3-text-grey">Se prepara con yerba mate y agua caliente a una temperatura de entre 70 y 80 grados. Puedes tomarlo amargo o dulce, y algunos incluso le agregan cáscaras de naranja para darle otro sabor.</p><br>
+      <p class="w3-text-grey">Se prepara con yerba mate y agua caliente a una temperatura de entre 75 y 80 grados. Se puede tomar amargo o dulce, y muchos le agregan cáscaras secas de naranja para darle otro aroma.</p><br>
       <h5>Tereré</h5>
-      <p class="w3-text-grey">También conocido como el “mate helado”, el tereré se prepara con agua fría en lugar de caliente. Algunas personas prefieren usar jugos en lugar de agua para darle un sabor diferente</p><br>
+      <p class="w3-text-grey">También conocido como el “mate frío”, el tereré se prepara con agua bien helada o jugos cítricos y hierbas refrescantes, ideal para los días de calor.</p><br>
+      <h5>Mate con yuyos</h5>
+      <p class="w3-text-grey">A la yerba se le suman hierbas aromáticas como peperina, cedrón, menta, burrito o manzanilla para suavizar el sabor y aportar notas digestivas.</p><br>
+      <h5>Mate cocido</h5>
+      <p class="w3-text-grey">Infusión en taza hecha con yerba en saquitos o hervida y colada; un clásico de los desayunos, las escuelas y las mañanas frías (solo o con leche).</p><br>
       <h5>Chupipase</h5>
       <p class="w3-text-grey">Se utiliza un “termo autocebante” que permite disfrutar sin pausa de unos ricos mates, ya que se llena con agua caliente una sola vez y en la tapa se coloca la yerba mate y la bombilla, que viene incorporada.</p><br>
       <h5>Mate de té</h5>
       <p class="w3-text-grey">Algunas personas prefieren preparar su mate con té en lugar de yerba mate. Simplemente reemplaza la yerba mate con tu té favorito.</p><br>
     </div>  
-    <img src="OIP.jpg" style="width:100%;max-width:1000px;margin-top:32px;">
+    <img src="OIP.jpg" alt="Mate cebado y yerba mate" style="width:100%;max-width:1000px;margin-top:32px;border-radius:6px;" class="w3-card">
   </div>
 </div>
 
-<!-- Contact/Area Container -->
-<div class="w3-container" id="where" style="padding-bottom:32px;">
+<!-- Culture & Codes Container -->
+<div class="w3-container" id="where" style="padding-bottom:48px;">
   <div class="w3-content" style="max-width:700px">
-    <h5 class="w3-center w3-padding-48"><span class="w3-tag w3-wide">WHERE TO FIND YERBA</span></h5>
-    <p>Almacén de Yerba Mate: Más de 100 marcas diferentes de yerba mate.</p>
-    <img src="" class="w3-image" style="width:100%">
-    <p><span class="w3-tag"></span>La “ronda del mate” es un rito social significativo para la cultura argentina. Además, su producción genera un gran impacto en la economía nacional, ya que Argentina es el principal productor y exportador mundial de yerba mate.</p>
-    <p><strong>Reserve: </strong>Ask for today's special or just send us a message:</p>
-    <form action="/action_page.php" target="_blank">
-      <p><input class="w3-input w3-padding-16 w3-border" type="text" placeholder="Name" required name="Name"></p>
-      <p><input class="w3-input w3-padding-16 w3-border" type="number" placeholder="How many people" required name="People"></p>
-      <p><input class="w3-input w3-padding-16 w3-border" type="datetime-local" placeholder="Date and time" required name="date" value="2020-11-16T20:00"></p>
-      <p><input class="w3-input w3-padding-16 w3-border" type="text" placeholder="Message \ Special requirements" required name="Message"></p>
-      <p><button class="w3-button w3-black" type="submit">SEND MESSAGE</button></p>
-    </form>
+    <h5 class="w3-center w3-padding-48"><span class="w3-tag w3-wide">LA RONDA Y LA YERBA</span></h5>
+    <p>La “ronda del mate” es un rito social significativo para la cultura argentina: simboliza encuentro, hospitalidad y charla compartida. Además, su producción genera un gran impacto en la economía nacional, ya que Argentina —principalmente en las provincias de <strong>Misiones y Corrientes</strong>— es el principal productor y exportador mundial de yerba mate.</p>
+
+    <div class="w3-panel w3-white w3-card w3-padding-24 w3-margin-top">
+      <h5 style="margin-top:0;"><strong>Códigos de la ronda del mate</strong></h5>
+      <ul style="padding-left:20px;margin-bottom:0;">
+        <li><strong>El primer mate lo toma el cebador:</strong> suele ser el más fuerte y frío, y sirve para comprobar que la bombilla no esté tapada.</li>
+        <li><strong>Decir “gracias” significa que no querés más:</strong> si querés seguir en la ronda, simplemente devolvé el mate al cebador en silencio.</li>
+        <li><strong>No tocar ni revolver la bombilla:</strong> moverla arruina la montañita y puede tapar el filtro; además se considera falta de respeto al cebador.</li>
+        <li><strong>La ronda gira en un orden fijo:</strong> el cebador siempre entrega y recibe cada mate, respetando el turno hacia su derecha.</li>
+      </ul>
+    </div>
+
+    <div class="w3-panel w3-leftbar w3-light-grey w3-margin-top">
+      <p><strong>Tipos de mate y curado:</strong> los tradicionales son de <em>calabaza (porongo)</em> o de <em>madera</em> (algarrobo, palo santo) y necesitan un curado previo con yerba húmeda durante 24–48 horas para sellar poros y evitar sabores amargos. Los de <em>acero inoxidable, vidrio o cerámica</em> no requieren curado y mantienen un sabor neutro.</p>
+    </div>
   </div>
 </div>
 <!-- End page content -->

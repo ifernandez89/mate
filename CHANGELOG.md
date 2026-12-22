@@ -2,6 +2,17 @@
 
 Todos los cambios notables de **Mate Argentino** (`ifernandez89/mate`) se registran en este archivo.
 
+## [2.1.0] - 2026-12-22
+
+### Cambiado
+- **Portada *Mate Argentino* ([index.html](index.html)):**
+  - Actualizada la imagen principal de la sección *Sobre el Mate* por la nueva ilustración ([fotos/ronda-mate.jpg](fotos/ronda-mate.jpg)), quitando el filtro en escala de grises del cuerpo para mostrar sus colores reales.
+  - Ampliado el contenido cultural e informativo sobre el mate argentino: nombre botánico (*Ilex paraguariensis*), Ley 26.871 de Infusión Nacional y Día Nacional del Mate (30 de noviembre), guía paso a paso para cebar con montañita (75–80 °C), propiedades nutricionales, nuevos clásicos en el menú (*Medialunas y facturas*, *Alfajores de maicena*, *Mate con yuyos* y *Mate cocido*), códigos de la ronda del mate y tipos de recipientes con curado.
+
+### Eliminado
+- Quitada la firma `"Cebador de Mate: Ignacio Fernández"` de la cita en *Sobre el Mate*.
+- Quitados el texto `"Reserve: Ask for today's special or just send us a message:"`, el formulario de envío de mensajes y la etiqueta `<img>` vacía en la sección final.
+
 ## [2.0.0] - 2026-12-22
 
 ### Agregado
