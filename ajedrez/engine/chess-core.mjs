@@ -921,6 +921,43 @@ export class ChessGame {
   }
 
   /**
+   * Exporta la partida completa en formato compacto serializable (para localStorage).
+   */
+  exportSnapshot() {
+    return {
+      initialFEN: this.initialFEN,
+      moves: this.history.map((entry) => entry.uci),
+    };
+  }
+
+  /**
+   * Restaura una partida exportada validando cada jugada en orden.
+   * Devuelve true si la restauración fue íntegra; en caso contrario restaura la posición inicial.
+   */
+  restoreSnapshot(snapshot) {
+    if (!snapshot || typeof snapshot !== 'object') return false;
+    const baseFen =
+      typeof snapshot.initialFEN === 'string' && snapshot.initialFEN.trim()
+        ? snapshot.initialFEN
+        : INITIAL_FEN;
+    const moves = Array.isArray(snapshot.moves) ? snapshot.moves : [];
+
+    try {
+      this.reset(baseFen);
+      for (const uci of moves) {
+        if (typeof uci !== 'string' || !this.moveUci(uci)) {
+          this.reset(INITIAL_FEN);
+          return false;
+        }
+      }
+      return true;
+    } catch {
+      this.reset(INITIAL_FEN);
+      return false;
+    }
+  }
+
+  /**
    * Piezas capturadas por cada bando y diferencia material neta.
    */
   getCapturedPieces() {

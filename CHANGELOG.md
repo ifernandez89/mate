@@ -2,6 +2,16 @@
 
 Todos los cambios notables de **Mate Argentino** (`ifernandez89/mate`) se registran en este archivo.
 
+## [2.2.0] - 2026-12-22
+
+### Agregado
+- **Enriquecimiento medicinal y cruce con Herbarium ([index.html](index.html)):**
+  - Ampliado el bloque de propiedades medicinales de la yerba mate (*Ilex paraguariensis*) con principios activos (metilxantinas, polifenoles, saponinas), reconocimiento en Farmacopea Argentina y EMA (*Mate folium*), precaución térmica IARC/OMS (> 65 °C) y enlace directo a su ficha en *Plantas Medicinales*.
+  - Nueva sección **"Yuyos medicinales para el mate"** (*Burro*, *Cedrón*, *Yerba Buena*, *Menta*, *Manzanilla* y *Tomillo Silvestre*) con enlaces a las fichas completas de *Herbarium* y aviso de seguridad sobre *poleo* y *carqueja*.
+- **Autoguardado en `localStorage` en Jaque Mate ([ajedrez/app.mjs](ajedrez/app.mjs) y [ajedrez/engine/chess-core.mjs](ajedrez/engine/chess-core.mjs)):**
+  - La partida en curso (historial completo de jugadas, modo, color, nivel, orientación, sonido y barra de evaluación) se persiste automáticamente en `localStorage` para que no se pierda al recargar o cerrar la pestaña.
+  - Nuevo test unitario en [ajedrez/tests/chess.test.mjs](ajedrez/tests/chess.test.mjs) para `exportSnapshot()` y `restoreSnapshot()`.
+
 ## [2.1.0] - 2026-12-22
 
 ### Cambiado

@@ -21,6 +21,8 @@ const PROMO_LABELS = {
   n: 'Caballo',
 };
 
+const STORAGE_KEY = 'jaque_mate_saved_game_v1';
+
 const els = {
   board: document.getElementById('chess-board'),
   statusCard: document.getElementById('status-card'),
@@ -121,6 +123,73 @@ function canHumanInteract() {
 function clearSelection() {
   ui.selectedSq = -1;
   ui.legalTargets = [];
+}
+
+function saveGameState() {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    const payload = {
+      version: 1,
+      game: game.exportSnapshot(),
+      mode: ui.mode,
+      humanColor: ui.humanColor,
+      difficulty: ui.difficulty,
+      flipped: ui.flipped,
+      soundEnabled: soundFx.enabled,
+      evalVisible: !els.evalWrapper.hidden,
+      lastEval: ui.lastEval,
+    };
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignorar errores de cuota o modo privado sin romper el tablero
+  }
+}
+
+function loadGameState() {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return false;
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    const saved = JSON.parse(raw);
+    if (!saved || typeof saved !== 'object') return false;
+
+    if (saved.mode === 'ai' || saved.mode === 'pvp') ui.mode = saved.mode;
+    if (saved.humanColor === 'w' || saved.humanColor === 'b') {
+      ui.humanColor = saved.humanColor;
+    }
+    if (saved.difficulty && ENGINE_PRESETS[saved.difficulty]) {
+      ui.difficulty = saved.difficulty;
+    }
+    if (typeof saved.flipped === 'boolean') ui.flipped = saved.flipped;
+    if (typeof saved.soundEnabled === 'boolean') {
+      soundFx.enabled = saved.soundEnabled;
+    }
+    if (typeof saved.evalVisible === 'boolean') {
+      els.evalWrapper.hidden = !saved.evalVisible;
+    }
+
+    if (saved.game && !game.restoreSnapshot(saved.game)) {
+      return false;
+    }
+
+    // Sincronizar controles visuales con el estado recuperado
+    els.btnModeAi.classList.toggle('is-active', ui.mode === 'ai');
+    els.btnModePvp.classList.toggle('is-active', ui.mode === 'pvp');
+    els.aiOptions.hidden = ui.mode !== 'ai';
+    els.selectDifficulty.value = ui.difficulty;
+    els.btnPlayWhite.classList.toggle('is-active', ui.humanColor === 'w');
+    els.btnPlayBlack.classList.toggle('is-active', ui.humanColor === 'b');
+    els.chkSound.checked = soundFx.enabled;
+    els.chkEval.checked = !els.evalWrapper.hidden;
+
+    if (saved.lastEval && typeof saved.lastEval.scoreCp === 'number') {
+      updateEvalBar(saved.lastEval.scoreCp, saved.lastEval.mateIn ?? null);
+    }
+
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function updateEngineBadge() {
@@ -420,6 +489,7 @@ function commitMove(from, to, promotion = null) {
   }
 
   renderBoard();
+  saveGameState();
 
   if (isAiTurn()) {
     scheduleAiMove();
@@ -544,6 +614,7 @@ function restartGame() {
   clearSelection();
   game.reset();
   updateEvalBar(0, null);
+  saveGameState();
   renderBoard();
 
   if (isAiTurn()) {
@@ -570,6 +641,7 @@ function undoLastMove() {
     game.undo();
   }
 
+  saveGameState();
   renderBoard();
 
   if (isAiTurn()) {
@@ -704,6 +776,7 @@ els.btnModePvp.addEventListener('click', () => {
 els.selectDifficulty.addEventListener('change', () => {
   ui.difficulty = els.selectDifficulty.value;
   updateEngineBadge();
+  saveGameState();
 
   if (ui.difficulty === 'maestro' && engine.getStockfishState() === 'idle') {
     // Precarga asíncrona en segundo plano al elegir Maestro
@@ -737,15 +810,18 @@ els.btnHint.addEventListener('click', requestHint);
 
 els.btnFlip.addEventListener('click', () => {
   ui.flipped = !ui.flipped;
+  saveGameState();
   renderBoard();
 });
 
 els.chkSound.addEventListener('change', () => {
   soundFx.enabled = els.chkSound.checked;
+  saveGameState();
 });
 
 els.chkEval.addEventListener('change', () => {
   els.evalWrapper.hidden = !els.chkEval.checked;
+  saveGameState();
 });
 
 els.promoChoices.addEventListener('click', (event) => {
@@ -796,11 +872,16 @@ window.addEventListener('keydown', (event) => {
   if (key === 'u') undoLastMove();
   else if (key === 'f') {
     ui.flipped = !ui.flipped;
+    saveGameState();
     renderBoard();
   } else if (key === 'h') {
     requestHint();
   }
 });
 
-// Render inicial
+// Restaurar partida guardada en localStorage (si existe) y renderizar
+loadGameState();
 renderBoard();
+if (isAiTurn()) {
+  scheduleAiMove();
+}

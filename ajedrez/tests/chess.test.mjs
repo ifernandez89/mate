@@ -189,3 +189,28 @@ test('HybridChessEngine usa motor local por defecto y expone preset Maestro (Sto
     engine.dispose();
   }
 });
+
+test('exportSnapshot y restoreSnapshot preservan partida completa, historial y estado', () => {
+  const original = new ChessGame();
+  assert.ok(original.move('e2', 'e4'));
+  assert.ok(original.move('e7', 'e5'));
+  assert.ok(original.move('g1', 'f3'));
+  assert.ok(original.move('b8', 'c6'));
+  assert.ok(original.move('f1', 'c4'));
+  assert.ok(original.move('g8', 'f6'));
+  assert.ok(original.move('e1', 'g1')); // enroque corto
+
+  const snap = original.exportSnapshot();
+  const restored = new ChessGame();
+  assert.equal(restored.restoreSnapshot(snap), true);
+  assert.equal(restored.fen, original.fen);
+  assert.equal(restored.history.length, original.history.length);
+  assert.deepEqual(
+    restored.history.map((h) => h.san),
+    original.history.map((h) => h.san)
+  );
+
+  // Un snapshot corrupto falla con seguridad volviendo a la posición inicial
+  assert.equal(restored.restoreSnapshot({ initialFEN: INITIAL_FEN, moves: ['e2e8'] }), false);
+  assert.equal(restored.fen, INITIAL_FEN);
+});
