@@ -20,23 +20,46 @@ body, html {
 .menu {
   display: none;
 }
+.top-nav-flex {
+  display: flex;
+  align-items: center;
+}
+.top-nav-flex > div {
+  flex: 1;
+}
+.chess-nav-btn {
+  background-color: #4d663a !important;
+  color: #f5efe0 !important;
+  font-weight: bold;
+}
+.chess-nav-btn:hover {
+  background-color: #65824d !important;
+  color: #ffffff !important;
+}
+.chess-cta {
+  border: 1px solid #8fb56b;
+  letter-spacing: 0.5px;
+}
 </style>
 </head>
 <body>
 <!-- Links (sit on top) -->
 <div class="w3-top">
-  <div class="w3-row w3-padding w3-black">
-    <div class="w3-col s3">
+  <div class="w3-padding w3-black top-nav-flex">
+    <div>
       <a href="#" class="w3-button w3-block w3-black">HOME</a>
     </div>
-    <div class="w3-col s3">
+    <div>
       <a href="#about" class="w3-button w3-block w3-black">ABOUT</a>
     </div>
-    <div class="w3-col s3">
+    <div>
       <a href="#menu" class="w3-button w3-block w3-black">MENU</a>
     </div>
-    <div class="w3-col s3">
+    <div>
       <a href="#where" class="w3-button w3-block w3-black">WHERE</a>
+    </div>
+    <div>
+      <a href="./ajedrez/index.html" target="_blank" rel="noopener noreferrer" class="w3-button w3-block chess-nav-btn">♟ AJEDREZ</a>
     </div>
   </div>
 </div>
@@ -48,6 +71,9 @@ body, html {
   </div>
   <div class="w3-display-middle w3-center">
     <span class="w3-text-white" style="font-size:50px">Mate<br>Argentino</span>
+  </div>
+  <div class="w3-display-bottomright w3-center w3-padding-large">
+    <a href="./ajedrez/index.html" target="_blank" rel="noopener noreferrer" class="w3-button w3-black w3-hover-green chess-cta">♟ Jugar Jaque Mate ↗</a>
   </div>
 </header>
 

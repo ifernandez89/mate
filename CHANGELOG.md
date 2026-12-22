@@ -1,0 +1,25 @@
+# Changelog
+
+Todos los cambios notables de **Mate Argentino** (`ifernandez89/mate`) se registran en este archivo.
+
+## [2.0.0] - 2026-12-22
+
+### Agregado
+- **Acceso directo al juego desde la portada ([index.html](index.html)):**
+  - Se conserva intacta la portada original de *Acerca del Mate Argentino* y se incorpora el botón **`♟ AJEDREZ`** en la barra superior más el acceso **`♟ Jugar Jaque Mate ↗`** en el encabezado, abriendo el tablero en una pestaña nueva (`target="_blank" rel="noopener noreferrer"`).
+- **Juego de Ajedrez propio (`ajedrez/`) optimizado para PC:**
+  - **Motor de reglas completo ([ajedrez/engine/chess-core.mjs](ajedrez/engine/chess-core.mjs)):** tablero 8×8, movimientos legales resaltados, turno activo, historial en notación algebraica (SAN), piezas capturadas y ventaja material, deshacer jugadas y reinicio de partida.
+  - **Reglas especiales y finales:** enroque corto y largo, captura al paso (*en passant*, incluyendo control de clavada horizontal), coronación con selector modal (Dama, Torre, Alfil o Caballo), detección de **jaque**, **jaque mate** y **tablas** (ahogado, material insuficiente, triple repetición y regla de los 50 movimientos).
+  - **Arquitectura de IA Híbrida ([ajedrez/engine/engine-adapter.mjs](ajedrez/engine/engine-adapter.mjs)):**
+    - **Motor Local JS en Web Worker ([ajedrez/engine/local-ai.mjs](ajedrez/engine/local-ai.mjs) + [ajedrez/engine/ai-worker.mjs](ajedrez/engine/ai-worker.mjs)):** carga instantánea (~15 KB, cero dependencias), evaluación posicional PeSTO (medio juego y final), Negamax con poda Alfa-Beta, búsqueda de capturas (*quiescence*) y libro compacto de aperturas en 3 niveles (*Principiante*, *Intermedio* y *Difícil*).
+    - **Stockfish UCI bajo demanda:** al elegir el nivel **Maestro (Stockfish)** se descarga Stockfish JS single-thread (~1,2 MB) en un Blob Worker compatible con GitHub Pages (sin requerir cabeceras COOP/COEP), con respaldo automático al motor local si no hay conexión.
+  - **Modos y experiencia PC ([ajedrez/index.html](ajedrez/index.html), [ajedrez/app.mjs](ajedrez/app.mjs), [ajedrez/styles.css](ajedrez/styles.css)):**
+    - **Contra la IA** (eligiendo Blancas o Negras y nivel) y **2 Jugadores en la misma PC**.
+    - Interacción por clic o arrastrar y soltar (*drag & drop*), piezas vectoriales SVG estilo Staunton ([ajedrez/pieces.mjs](ajedrez/pieces.mjs)), barra de evaluación, botón de **Pista**, voltear tablero, sonidos sintetizados con Web Audio API ([ajedrez/sound.mjs](ajedrez/sound.mjs)) y atajos de teclado (`U`, `H`, `F`, `Esc`, `Ctrl+Z`).
+- **Tests automatizados ([ajedrez/tests/chess.test.mjs](ajedrez/tests/chess.test.mjs)):**
+  - Suite con `node --test` verificando `perft` (profundidades 1–3 desde posición inicial y Kiwipete), todas las reglas especiales, finales, deshacer y motor de IA híbrido.
+
+## [1.0.0] - Versión inicial
+
+### Agregado
+- Sitio estático **Acerca del Mate Argentino** ([index.html](index.html)) con historia de la yerba mate, menú interactivo (*Eat / Drink*), sección de ubicación y publicación en GitHub Pages.

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jaque Mate · Ajedrez | Mate Argentino</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-icon" aria-hidden="true">♟</span>
+        <div>
+          <h1>Jaque Mate</h1>
+          <p class="brand-sub">Ajedrez web · Edición Mate Argentino</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="engine-badge" class="engine-badge" title="Motor de IA activo">
+          <span class="badge-dot"></span>
+          <span id="engine-badge-text">Motor Local JS</span>
+        </span>
+        <a class="btn-back" href="../index.html">← Portada Mate Argentino</a>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- COLUMNA IZQUIERDA: BARRA DE EVALUACIÓN + TABLERO -->
+      <section class="board-stage" aria-label="Tablero de ajedrez">
+        <div class="eval-wrapper" id="eval-wrapper" title="Ventaja estimada (Blancas arriba / Negras abajo)">
+          <div class="eval-bar">
+            <div class="eval-fill-white" id="eval-fill-white" style="height: 50%"></div>
+          </div>
+          <span class="eval-score" id="eval-score">0.0</span>
+        </div>
+
+        <div class="board-column">
+          <!-- Jugador superior -->
+          <div class="player-strip" id="strip-top">
+            <div class="player-identity">
+              <span class="player-swatch swatch-black" id="top-swatch"></span>
+              <span class="player-name" id="top-name">Negras</span>
+              <span class="turn-tag" id="top-turn-tag" hidden>Su turno</span>
+            </div>
+            <div class="captured-row">
+              <div class="captured-pieces" id="top-captured"></div>
+              <span class="material-adv" id="top-adv"></span>
+            </div>
+          </div>
+
+          <!-- Tablero 8x8 -->
+          <div class="board-frame">
+            <div
+              id="chess-board"
+              class="chess-board"
+              role="grid"
+              aria-label="Tablero de ajedrez 8 por 8"
+            ></div>
+          </div>
+
+          <!-- Jugador inferior -->
+          <div class="player-strip" id="strip-bottom">
+            <div class="player-identity">
+              <span class="player-swatch swatch-white" id="bottom-swatch"></span>
+              <span class="player-name" id="bottom-name">Blancas</span>
+              <span class="turn-tag" id="bottom-turn-tag">Su turno</span>
+            </div>
+            <div class="captured-row">
+              <div class="captured-pieces" id="bottom-captured"></div>
+              <span class="material-adv" id="bottom-adv"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMNA DERECHA: PANEL DE CONTROL E HISTORIAL -->
+      <aside class="sidebar" aria-label="Controles de la partida">
+        <!-- Estado actual -->
+        <div id="status-card" class="status-card status-playing" role="status" aria-live="polite">
+          <div class="status-headline">
+            <span id="status-indicator" class="status-dot dot-white"></span>
+            <strong id="status-title">Turno de las Blancas</strong>
+          </div>
+          <p id="status-detail" class="status-detail">
+            Hacé clic o arrastrá una pieza para ver sus movimientos legales.
+          </p>
+        </div>
+
+        <!-- Selector de modo -->
+        <div class="panel-card">
+          <h2 class="panel-title">Modo de juego</h2>
+          <div class="segmented" role="group" aria-label="Modo de juego">
+            <button id="btn-mode-ai" class="seg-btn is-active" type="button">
+              Contra la IA
+            </button>
+            <button id="btn-mode-pvp" class="seg-btn" type="button">
+              2 Jugadores (PC)
+            </button>
+          </div>
+
+          <!-- Opciones de IA -->
+          <div id="ai-options" class="ai-options">
+            <div class="control-row">
+              <label for="select-difficulty">Nivel de la IA</label>
+              <select id="select-difficulty" class="select-input">
+                <option value="facil">Principiante · Motor local (~900)</option>
+                <option value="intermedio" selected>Intermedio · Motor local (~1300)</option>
+                <option value="dificil">Difícil · Motor local (~1650)</option>
+                <option value="maestro">Maestro · Stockfish (bajo demanda)</option>
+              </select>
+            </div>
+
+            <div class="control-row">
+              <span>Jugar con</span>
+              <div class="segmented segmented-sm" role="group" aria-label="Elegir color">
+                <button id="btn-play-white" class="seg-btn is-active" type="button">
+                  ♔ Blancas
+                </button>
+                <button id="btn-play-black" class="seg-btn" type="button">
+                  ♚ Negras
+                </button>
+              </div>
+            </div>
+
+            <p id="hybrid-note" class="hybrid-note">
+              Motor híbrido: arranque instantáneo en Web Worker local; Stockfish (~1,2 MB) se descarga solo si elegís <strong>Maestro</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Acciones rápidas -->
+        <div class="panel-card">
+          <h2 class="panel-title">Acciones</h2>
+          <div class="actions-grid">
+            <button id="btn-restart" class="btn btn-primary" type="button">
+              ↻ Reiniciar partida
+            </button>
+            <button id="btn-undo" class="btn btn-secondary" type="button" disabled>
+              ↶ Deshacer
+            </button>
+            <button id="btn-hint" class="btn btn-secondary" type="button">
+              💡 Pista
+            </button>
+            <button id="btn-flip" class="btn btn-secondary" type="button">
+              ⇅ Voltear tablero
+            </button>
+          </div>
+
+          <div class="toggles-row">
+            <label class="toggle-check">
+              <input id="chk-sound" type="checkbox" checked />
+              <span>Sonidos</span>
+            </label>
+            <label class="toggle-check">
+              <input id="chk-eval" type="checkbox" checked />
+              <span>Barra eval.</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Historial de jugadas -->
+        <div class="panel-card history-card">
+          <div class="history-header">
+            <h2 class="panel-title">Historial</h2>
+            <span id="move-counter" class="move-counter">0 jugadas</span>
+          </div>
+          <div id="move-list" class="move-list" aria-label="Lista de jugadas">
+            <p class="history-empty">Todavía no hay jugadas.</p>
+          </div>
+        </div>
+
+        <!-- Atajos PC -->
+        <p class="shortcuts-hint">
+          Atajos PC: <kbd>U</kbd> Deshacer · <kbd>H</kbd> Pista · <kbd>F</kbd> Voltear · <kbd>Esc</kbd> Cancelar
+        </p>
+      </aside>
+    </main>
+
+    <!-- Modal de coronación -->
+    <div id="promotion-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="promo-title">
+      <div class="modal-card">
+        <h3 id="promo-title">Coronar peón</h3>
+        <p class="modal-sub">Elegí en qué pieza querés transformar tu peón:</p>
+        <div id="promotion-choices" class="promo-choices"></div>
+        <button id="btn-promo-cancel" class="btn btn-secondary btn-full" type="button">
+          Cancelar
+        </button>
+      </div>
+    </div>
+
+    <!-- Pieza flotante para arrastrar y soltar en PC -->
+    <div id="drag-ghost" class="drag-ghost" hidden aria-hidden="true"></div>
+
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
